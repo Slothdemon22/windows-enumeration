@@ -16,7 +16,7 @@ Get-ChildItem \\.\pipe\                 # list every open pipe (it is a path, so
 Get-ChildItem \\.\pipe\ | Where-Object Name -like '*sql*'
 ```
 
-`Get-Acl` cannot read a pipe (`Cannot find path`), so use Sysinternals `accesschk.exe` (not built in — copy it over with [[File transfer and execution]]):
+`Get-Acl` cannot read a pipe (`Cannot find path`), so use Sysinternals `accesschk.exe` (not built in — copy it over with [[File transfer]]):
 
 ```cmd
 REM -v = verbose: every account and its exact rights
@@ -38,5 +38,5 @@ In the `accesschk` output, each account line (`RW Everyone`, `RW BUILTIN\Users`)
 
 ---
 → attack: [[CPTS/40-PrivEsc/Windows-SeImpersonate-Potatoes|Windows-SeImpersonate-Potatoes]]  
-see also: [[Users SIDs privileges UAC]] · [[Processes services tasks]]  
+see also: [[Token and privileges]] · [[Services]]  
 back to [[00 Index]]

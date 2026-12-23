@@ -1,12 +1,12 @@
 ---
-title: File transfer and execution
+title: File transfer
 area: windows
 type: reference
 source: CPTS Windows PrivEsc module; personal field notes
 updated: 2026-12-24
-tags: [windows, enumeration, transfer]
+tags: [windows, transfer]
 ---
-# File transfer and execution
+# File transfer
 
 Sooner or later you need your tools on the box (enumeration scripts, exploits) and results off it. Use these only on lab machines and targets you’re authorised to test.
 
@@ -74,42 +74,13 @@ Folders a normal user can write to.
 | `C:\Windows\Tasks`, `C:\Windows\Temp` | writable by users and inside `C:\Windows`, which default AppLocker rules allow |
 | `C:\Users\Public` | writable by all users |
 
-## Running things as someone else
-
-Start a program with another account’s login.
-
-```powershell
-runas /user:<user> cmd.exe
-runas /savecred /user:<user> cmd.exe                          # uses cmdkey-stored credentials
-Start-Process powershell -Credential (Get-Credential)
-Start-Process powershell -Verb RunAs                          # elevate (UAC prompt; you need an admin account)
-Enter-PSSession -ComputerName <host> -Credential <user>       # WinRM
-```
-
-## Common enumeration tools (module context)
-
-They automate the checks in this vault.
-
-| Tool | What it does |
-| --- | --- |
-| `winPEAS` | broad automated enumeration, colour-coded findings |
-| `PrivescCheck.ps1` | PowerShell privesc checks, readable report |
-| `PowerUp.ps1` (`Invoke-AllChecks`) | services, paths, registry, AlwaysInstallElevated |
-| `Seatbelt` | host survey (C#) |
-| `SharpUp` | C# port of PowerUp |
-| `Watson` / `WES-NG` | missing patches → known exploits |
-| Sysinternals `accesschk`, `Autoruns`, `procmon` | permissions, autostart locations, what a process reads |
-
-Automated tools miss things and flag false positives. Confirm every finding by hand with the commands in the other notes (start from [[00 Index]]).
-
 ## Common mistakes
 
 - Forgetting a port in the URL, or a firewall blocking the port on your attack box.
 - Saving to a folder you can’t write to, or one AppLocker blocks.
 - Using `curl` in Windows PowerShell 5.1 and getting `Invoke-WebRequest` (it’s an alias). Use `curl.exe`.
-- Running a tool without first checking Defender: it gets deleted and you may set off alerts.
 
 ---
 → attack: [[CPTS/30-Access/Transfer-Windows-Download|Transfer-Windows-Download]] · [[CPTS/30-Access/Transfer-Windows-Upload|Transfer-Windows-Upload]] · [[CPTS/30-Access/Transfer-Servers|Transfer-Servers]]  
-see also: [[Defences and restrictions]]  
+see also: [[Antivirus and AppLocker]] · [[Enumeration tools]]  
 back to [[00 Index]]

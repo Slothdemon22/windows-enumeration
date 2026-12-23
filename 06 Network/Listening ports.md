@@ -1,14 +1,14 @@
 ---
-title: Ports and firewall
+title: Listening ports
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
 updated: 2026-12-24
 tags: [windows, enumeration, networking]
 ---
-# Ports and firewall
+# Listening ports
 
-A service that listens only on this machine is invisible from outside but reachable now that you’re on the box. This note finds those ports, who owns them, and what the firewall lets through.
+A service that listens only on this machine is invisible from outside but reachable now that you’re on the box. This note finds those ports and who owns them.
 
 ## Listening ports and who owns them
 
@@ -52,28 +52,6 @@ Get-NetTCPConnection -State Established | Where-Object RemoteAddress -notin '127
   Group-Object Process | Sort-Object Count -Descending
 ```
 
-## Firewall (read only)
-
-A listening port is reachable only if **an enabled inbound Allow rule matches it on the active profile** (and no Block rule does). Otherwise the default inbound action (normally Block) applies.
-
-```powershell
-Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, DefaultOutboundAction
-Get-NetConnectionProfile | Select-Object InterfaceAlias, NetworkCategory     # Public / Private / DomainAuthenticated
-(Get-NetFirewallRule | Where-Object { $_.Enabled -eq 'True' -and $_.Direction -eq 'Inbound' -and $_.Action -eq 'Allow' }).Count
-netsh advfirewall show allprofiles
-```
-
-A rule is split into pieces. Search the piece that holds what you know, then follow it back to the rule:
-
-| You know | Start from | Then |
-| --- | --- | --- |
-| a port | `Get-NetFirewallPortFilter \| Where-Object LocalPort -eq '445'` | `\| Get-NetFirewallRule` |
-| a program | `Get-NetFirewallApplicationFilter \| Where-Object Program -like '*app*'` | `\| Get-NetFirewallRule` |
-| a remote address | `Get-NetFirewallAddressFilter` | `\| Get-NetFirewallRule` |
-| a rule name | `Get-NetFirewallRule -DisplayName '<name>'` | `\| Get-NetFirewallPortFilter` |
-
-Show `DisplayName, Enabled, Direction, Action, Profile` on the result. Block beats Allow. Some filters need an elevated shell (“Access is denied” means the list may be incomplete).
-
 ## Reachability tests (own or authorised machines only)
 
 Can this box reach a host and port? A quick yes or no from PowerShell.
@@ -89,7 +67,6 @@ Test-NetConnection <ip> -TraceRoute
 
 - Services on `127.0.0.1` only, owned by SYSTEM processes or third-party software: local attack surface (web admin panels, databases, vendor APIs). Port-forward them to your machine to look closer.
 - WinRM (5985) or RDP (3389) open: a way to log in with found credentials.
-- A disabled firewall profile, or allow rules for any program from any address.
 
 ## Common mistakes
 
@@ -99,5 +76,5 @@ Test-NetConnection <ip> -TraceRoute
 
 ---
 → attack: [[CPTS/40-PrivEsc/Windows-Vulnerable-Software|Windows-Vulnerable-Software]] · [[CPTS/60-Pivoting/Windows-Port-Forwarding|Windows-Port-Forwarding]]  
-see also: [[Networking]] · [[Processes services tasks]]  
+see also: [[Firewall]] · [[Processes]]  
 back to [[00 Index]]

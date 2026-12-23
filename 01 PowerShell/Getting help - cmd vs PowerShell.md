@@ -28,5 +28,5 @@ A prompt of `PS C:\>` is PowerShell; a bare `C:\>` is cmd.
 The rule: an `.exe` (cmd-style) tool documents itself with `/?` and only ever prints text. A PowerShell cmdlet documents itself with `Get-Help` and hands you an **object** you inspect with `Get-Member`. `whoami /?` works in both shells because `whoami.exe` is an `.exe`; `Get-Help` only works in PowerShell. If `/?` is "not recognized", you are looking at a cmdlet — switch to `Get-Help`. If `Get-Help` is unknown, you are in cmd.
 
 ---
-see also: [[Finding commands and objects]]  
+see also: [[Survival kit]] · [[Finding commands and objects]]  
 back to [[00 Index]]

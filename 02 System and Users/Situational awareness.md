@@ -78,7 +78,7 @@ Get-ChildItem C:\Users -Force                      # other user profiles = other
 ## What’s interesting
 
 - An old build or low UBR: look up kernel and service CVEs for that exact build.
-- A **writable folder in the Machine PATH**, especially before `System32`: DLL or binary hijacking (check with [[Permissions and ACLs]]).
+- A **writable folder in the Machine PATH**, especially before `System32`: DLL or binary hijacking (check with [[Finding writable files]]).
 - Domain-joined (`PartOfDomain = True`): domain credentials and services may be in play.
 - Non-default folders on `C:\`: scripts, backups and configs often contain passwords.
 - A 32-bit shell on a 64-bit OS: some registry keys and `System32` look different (WOW64 redirection). Use `C:\Windows\Sysnative\WindowsPowerShell\v1.0\powershell.exe` to get a 64-bit shell.
@@ -91,5 +91,5 @@ Get-ChildItem C:\Users -Force                      # other user profiles = other
 
 ---
 → attack: [[CPTS/40-PrivEsc/Windows-Kernel-and-OS-CVEs|Windows-Kernel-and-OS-CVEs]]  
-see also: [[Users SIDs privileges UAC]] · [[Installed software and patches]] · [[Permissions and ACLs]]  
+see also: [[Token and privileges]] · [[Patches and drivers]] · [[Finding writable files]]  
 back to [[00 Index]]
