@@ -1,5 +1,6 @@
 ---
 title: Domain password policy
+aliases: [lockout, net accounts domain, spray rules]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

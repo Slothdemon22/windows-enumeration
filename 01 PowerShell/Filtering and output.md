@@ -1,5 +1,6 @@
 ---
 title: Filtering and output
+aliases: [where-object, select-object, operators, export-csv]
 area: windows
 type: reference
 source: CPTS Windows PrivEsc module; personal field notes
@@ -31,11 +32,10 @@ All comparisons ignore case by default. Use `-ceq`, `-clike` and so on for case-
 `@{Name='X'; Expression={ ... }}` adds a column computed per row. Use it to turn a PID into a program name.
 
 ```powershell
-Get-NetTCPConnection -State Listen |
-  Select-Object LocalAddress, LocalPort, OwningProcess,
-    @{Name='Process'; Expression={ (Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName }} |
-  Sort-Object LocalPort
+Get-Process | Select-Object Name, Id, @{Name='MB'; Expression={ [int]($_.WorkingSet64 / 1MB) }}     # memory in MB
 ```
+
+The version you will use most turns a port into a program name: see [[Listening ports]].
 
 ## Unwrapping nested lists
 
@@ -57,6 +57,8 @@ Get-ChildItem C:\Users -Recurse -Filter *.txt -File -Force -ErrorAction Silently
 $env:PATH -split ';'                       # one PATH entry per line
 Get-History                                 # this session's commands
 Set-Content out.txt $x                      # overwrite a file; Add-Content appends
+Get-Service | Export-Csv services.csv -NoTypeInformation     # keep every column, open it later
+Get-Service | Out-String -Width 300         # stop PowerShell cutting off wide tables
 ```
 
 ## Common mistakes

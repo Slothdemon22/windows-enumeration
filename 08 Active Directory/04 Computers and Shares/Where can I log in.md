@@ -1,5 +1,6 @@
 ---
 title: Where can I log in
+aliases: [local admin, rdp access, winrm access, sql access]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

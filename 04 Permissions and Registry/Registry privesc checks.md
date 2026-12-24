@@ -1,5 +1,6 @@
 ---
 title: Registry privesc checks
+aliases: [alwaysinstallelevated, autologon, run keys, winlogon, putty, winscp]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -32,6 +33,8 @@ Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Installer' -ErrorAct
 Get-ItemProperty 'HKCU:\SOFTWARE\Policies\Microsoft\Windows\Installer' -ErrorAction SilentlyContinue | Select-Object AlwaysInstallElevated
 ```
 
+Example of a finding: `1` in **both** outputs. One of the two, or no output, is not enough.
+
 ## Service keys
 
 Every service has a key under `HKLM:\SYSTEM\CurrentControlSet\Services\<name>` with `ImagePath` (the binary), `ObjectName` (the account) and `Start` (2 = auto, 3 = manual, 4 = disabled).
@@ -56,6 +59,10 @@ Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon' |
   Select-Object DefaultUserName, DefaultDomainName, DefaultPassword, AutoAdminLogon      # autologon password in clear text
 Get-ChildItem 'HKCU:\SOFTWARE\SimonTatham\PuTTY\Sessions' -ErrorAction SilentlyContinue | Get-ItemProperty |
   Select-Object PSChildName, HostName, UserName, ProxyPassword                          # PuTTY sessions
+Get-ChildItem 'HKCU:\SOFTWARE\Martin Prikryl\WinSCP 2\Sessions' -ErrorAction SilentlyContinue | Get-ItemProperty |
+  Select-Object PSChildName, HostName, UserName, Password                               # WinSCP sessions (password is weakly encoded)
+Get-ChildItem 'HKCU:\SOFTWARE\Microsoft\Terminal Server Client\Servers' -ErrorAction SilentlyContinue | Get-ItemProperty |
+  Select-Object PSChildName, UsernameHint                                               # hosts this user reached over RDP
 Get-ItemProperty 'HKCU:\SOFTWARE\ORL\WinVNC3' -Name Password -ErrorAction SilentlyContinue    # VNC (encoded)
 Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Services\SNMP\Parameters\ValidCommunities' -ErrorAction SilentlyContinue
 ```
@@ -79,6 +86,11 @@ Keys that tell you which protections are on.
 - An HKLM Run entry or service `ImagePath` pointing to a file or folder you can write.
 - A service key a low-privilege group can modify.
 - Saved sessions or passwords for PuTTY, VNC, WinSCP and similar tools.
+- Servers in the RDP list: new targets, with a user name that probably works there.
+
+## Common mistakes
+
+- Checking only `HKCU` of your own user. Other users have their own hive under `Registry::HKEY_USERS\`, and you can often read it only as admin.
 
 ---
 → attack: [[Windows-Misc-Techniques]] · [[Windows-Weak-Service-Permissions]]  

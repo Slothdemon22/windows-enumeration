@@ -1,5 +1,6 @@
 ---
 title: Finding writable files
+aliases: [writable, path hijack, dll hijack]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -10,9 +11,9 @@ tags: [windows, enumeration, acl]
 
 Now use those permissions to hunt: which files, folders and PATH entries can my user change that a stronger account uses?
 
-## Find writable things
+## Is one path writable?
 
-**Is one path writable by low-privilege groups?**
+Shows only the risky rules: write access for groups you are probably in. No output means no finding.
 
 ```powershell
 $bad = 'Everyone','BUILTIN\Users','NT AUTHORITY\Authenticated Users','NT AUTHORITY\INTERACTIVE',"$env:USERDOMAIN\$env:USERNAME"
@@ -21,29 +22,43 @@ $bad = 'Everyone','BUILTIN\Users','NT AUTHORITY\Authenticated Users','NT AUTHORI
                  $_.FileSystemRights -match 'FullControl|Modify|Write|ChangePermissions|TakeOwnership' }
 ```
 
-**Every service binary, checked:**
+## Every service binary
+
+Prints the permissions of each third-party service file. Look for `(M)`, `(F)` or `(W)` next to Users or Everyone.
 
 ```powershell
 Get-CimInstance Win32_Service | Where-Object { $_.PathName -notlike '*\Windows\*' } | ForEach-Object {
-  $exe = ($_.PathName -replace '^"([^"]+)".*','$1') -replace '^(\S+\.exe).*','$1'
+  $exe = ($_.PathName -replace '^"([^"]+)".*','$1') -replace '^(.+?\.exe).*','$1'
   [pscustomobject]@{ Service = $_.Name; RunAs = $_.StartName; Exe = $exe; Acl = (icacls $exe 2>$null) -join ' ' }
 } | Format-List
 ```
 
-**Machine PATH folders you can write to:**
+## Machine PATH folders
+
+Windows looks for programs and some DLLs here, so a writable folder is a finding. Look for `(M)`, `(F)` or `(W)`; `(RX)` is normal.
 
 ```powershell
 [Environment]::GetEnvironmentVariable('Path','Machine') -split ';' | Where-Object { $_ } |
   ForEach-Object { "== $_"; icacls $_ 2>$null | Select-String 'Everyone|Users|Authenticated' }
 ```
 
-**Quick write test (in a folder you’re auditing):** create and remove a test file. If it works, you can write.
+## Just try it
+
+The surest test: create a file and remove it again. It works even when the permissions are hard to read.
 
 ```powershell
 $t = Join-Path '<folder>' 'wtest.tmp'; try { New-Item $t -ItemType File -ErrorAction Stop | Out-Null; 'WRITABLE'; Remove-Item $t } catch { 'not writable' }
 ```
 
+## Missing DLLs
+
+A program that asks for a DLL without a full path makes Windows search for it: the program’s own folder first, then the Windows folders, the current folder, and last the folders in `PATH`. If the DLL does not exist and you can write to one of those folders, your DLL gets loaded.
+
+To see it happen, run Sysinternals `procmon` on a **test machine** with the same software (it needs admin). Filter on `Result is NAME NOT FOUND` and `Path ends with .dll`.
+
 ## Common writable spots
+
+Check these first, they are the usual suspects.
 
 - Folders under `C:\` created by installers or admins (`C:\Tools`, `C:\Scripts`, `C:\backup`).
 - Third-party folders in `C:\Program Files` with loose ACLs.

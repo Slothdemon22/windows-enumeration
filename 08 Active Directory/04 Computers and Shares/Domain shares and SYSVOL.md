@@ -1,5 +1,6 @@
 ---
 title: Domain shares and SYSVOL
+aliases: [sysvol, gpp, cpassword, snaffler, netlogon]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

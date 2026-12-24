@@ -1,5 +1,6 @@
 ---
 title: Users and groups
+aliases: [net user, net localgroup, sid, rid]
 area: windows
 type: concept
 source: CPTS Windows PrivEsc module; personal field notes
@@ -36,6 +37,7 @@ Get-LocalGroupMember 'Remote Desktop Users'
 net user; net localgroup administrators     # old tools, work everywhere
 net user <name>                              # one user's groups and password settings
 query user                                   # who is logged on right now (also: qwinsta)
+net accounts                                 # local password and lockout rules
 ```
 
 ## SIDs
@@ -46,13 +48,15 @@ A SID is the real identity; names are labels. The last number is the **RID**.
 | --- | --- |
 | `S-1-5-18` | Local SYSTEM |
 | `S-1-5-19` / `S-1-5-20` | LOCAL SERVICE / NETWORK SERVICE |
-| `S-1-5-32-544` | BUILTIN\\Administrators |
-| `S-1-5-32-545` | BUILTIN\\Users |
+| `S-1-5-32-544` | BUILTIN\Administrators |
+| `S-1-5-32-545` | BUILTIN\Users |
 | `S-1-5-11` | Authenticated Users |
 | `S-1-1-0` | Everyone |
 | RID `500` | built-in Administrator account |
 | RID `501` | Guest |
 | RID `1000+` | normal accounts you created |
+
+Turn a name into a SID, and a SID into a name:
 
 ```powershell
 (New-Object System.Security.Principal.NTAccount('Administrators')).Translate([System.Security.Principal.SecurityIdentifier]).Value

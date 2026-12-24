@@ -1,5 +1,6 @@
 ---
 title: Networks and routes
+aliases: [ipconfig, route print, arp, pivot]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -59,7 +60,7 @@ Most specific prefix wins; then lowest metric.
 
 ## Reading `route print` in full
 
-`route print` repeats a lot and looks noisy, but it is one table, grouped. Read the `IPv4 Route Table` column by column: **Network Destination, Netmask, Gateway, Interface, Metric.** A packet's destination is matched against every row; the row with the **longest matching netmask** wins, and on a tie the **lowest metric** wins.
+It looks noisy, but it is one table. Windows compares the destination with every row, and the row with the **longest matching netmask** wins. On a tie, the **lowest metric** wins.
 
 Why the same destinations appear many times:
 
@@ -71,9 +72,7 @@ Why the same destinations appear many times:
 | `<subnet>...255` mask `255.255.255.255` | the subnet broadcast address, one per card | no |
 | `224.0.0.0` mask `240.0.0.0` | multicast | no |
 
-**On-link** means "reachable directly on this card, send it straight to the host," versus a gateway row meaning "hand it to this router." So each interface contributes its own on-link rows (its subnet, its own IP, its broadcast) plus, if configured, a default route through its gateway. Two cards with two gateways is why `0.0.0.0` shows up twice.
-
-**Spotting a pivot:** a row whose destination is a subnet you are **not** directly on, reached via a gateway, means this box can route into another network you cannot see from outside. Line that up with a second `Up` adapter (Adapters, at the top of this note) and you have a pivot candidate — note the subnet and the interface.
+**Spotting a pivot:** look for a subnet you are **not** directly on, reached through a gateway. This box can route there and you can’t. Write down the subnet and the interface.
 
 ## Neighbours (ARP cache)
 
@@ -84,11 +83,16 @@ Get-NetNeighbor -AddressFamily IPv4 | Where-Object State -ne Permanent | Select-
 arp -a
 ```
 
-These are hosts this machine talked to recently: other targets on the LAN. `Permanent` entries with MACs `01-00-5E-...` (multicast) or `FF-FF-FF-FF-FF-FF` (broadcast) are noise.
+They are other targets on the same network. `Permanent` entries with MACs `01-00-5E-...` (multicast) or `FF-FF-FF-FF-FF-FF` (broadcast) are noise.
 
 ## What’s interesting
 
 - More than one real network: pivot. Note routes to other subnets.
+- A VPN adapter: it may reach a whole company network.
+
+## Common mistakes
+
+- Counting virtual adapters (Hyper-V, VMware, WSL) as real networks. Check `InterfaceDescription`.
 
 ---
 → attack: [[_Checklist-Pivoting]]  

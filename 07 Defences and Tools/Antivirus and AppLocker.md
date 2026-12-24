@@ -1,5 +1,6 @@
 ---
 title: Antivirus and AppLocker
+aliases: [defender, applocker, wdac, mpcomputerstatus, credential guard]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -24,9 +25,9 @@ Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct |
 
 **Exclusion folders** are where tools won’t be scanned.
 
-## AppLocker and WDAC (which programs may run)
+## AppLocker (which programs may run)
 
-Allow-lists that decide which programs may start. If your tool is blocked, look here.
+An allow-list that decides which programs may start. If your tool is blocked, look here.
 
 ```powershell
 Get-AppLockerPolicy -Effective | Select-Object -ExpandProperty RuleCollections
@@ -37,19 +38,27 @@ Get-Service AppIDSvc                       # AppLocker enforcement needs this se
 
 Default AppLocker rules allow everything under `C:\Windows` and `C:\Program Files`. Folders inside `C:\Windows` that standard users can write to are classic bypass spots: `C:\Windows\Tasks`, `C:\Windows\Temp`, `C:\Windows\tracing`, `C:\Windows\System32\spool\drivers\color` (check with `icacls`).
 
-## Code signing and why "signed" matters
+## WDAC (the stricter allow-list)
 
-A signed binary carries an Authenticode signature: a hash of the file encrypted with the publisher's private key, plus a certificate chain back to a Certificate Authority (CA) that Windows already trusts. Windows verifies it by walking that chain to a trusted root. This is the basis of AppLocker **publisher rules** ("allow anything signed by Microsoft") — the check is the signature, not the path.
+WDAC, also called App Control for Business, does the same job deeper in Windows, and is much harder to get around.
+
+```powershell
+Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard |
+  Select-Object CodeIntegrityPolicyEnforcementStatus, UsermodeCodeIntegrityPolicyEnforcementStatus     # may need admin
+```
+
+`0` = off, `1` = audit (only logs), `2` = enforced. The `Usermode` value is the one that blocks your tools.
+
+## Path rule or publisher rule?
+
+An allow-list can trust a **folder**, or a **signature**. Write down which one, because it decides your options: a folder rule fails if you can write to that folder, a publisher rule needs a signed file.
 
 ```powershell
 Get-AuthenticodeSignature C:\path\tool.exe | Select-Object Status, SignerCertificate   # Valid / NotSigned / HashMismatch
 ```
 
-What this means for enumeration:
-
-- A publisher rule that allows a whole vendor is broader than it looks: any signed binary from that vendor runs, including old vulnerable ones.
-- "Signed" is not "safe". Malware is sometimes signed with a stolen or cheaply-bought certificate, and Windows trusts it as long as the chain validates. A valid signature tells you **who** signed it and that it was not modified since — nothing about intent.
-- Getting a file signed needs a CA to issue the publisher a code-signing certificate; that is the control AppLocker leans on, and not something you do on a target. For enumeration, just record whether policy is **path-based** (bypassable via a writable allowed folder) or **publisher-based** (needs a signed binary).
+- A signature proves **who** signed the file and that nobody changed it since. It does not prove the file is safe.
+- A rule that trusts a whole vendor also trusts that vendor’s old, vulnerable programs.
 
 ## Other protections
 
@@ -58,7 +67,7 @@ Settings that guard LSASS, the process holding logon secrets, and the boot proce
 ```powershell
 Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Lsa' | Select-Object RunAsPPL, LsaCfgFlags   # LSASS protection / Credential Guard
 Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard -ErrorAction SilentlyContinue |
-  Select-Object SecurityServicesRunning
+  Select-Object SecurityServicesRunning                        # 1 in the list = Credential Guard, 2 = memory integrity
 Confirm-SecureBootUEFI -ErrorAction SilentlyContinue           # admin
 ```
 

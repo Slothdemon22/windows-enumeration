@@ -1,5 +1,6 @@
 ---
 title: Tasks and autostart
+aliases: [schtasks, scheduled tasks, startup, cron for windows]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -44,6 +45,13 @@ Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location, Us
 ## What’s interesting
 
 - A HKLM Run entry pointing into a user-writable folder: it runs for every user who logs on, including admins.
+- A task that runs a script from a folder like `C:\Scripts` that you can write to.
+- Hints of a task you can’t see: a log file that changes every few minutes, or a script folder with fresh dates.
+
+## Common mistakes
+
+- Thinking the list is complete. A normal user doesn’t see every task, so a missing one may still exist.
+- Checking the program and not its arguments. In `powershell.exe -File C:\Scripts\backup.ps1`, the script is what matters.
 
 ---
 → attack: [[Windows-Misc-Techniques]] · [[Windows-Weak-Service-Permissions]]  

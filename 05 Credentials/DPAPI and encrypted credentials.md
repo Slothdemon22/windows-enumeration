@@ -1,5 +1,6 @@
 ---
 title: DPAPI and encrypted credentials
+aliases: [dpapi, clixml, master key, sessiongopher]
 area: windows
 type: concept
 source: CPTS Windows PrivEsc module; personal field notes
@@ -21,15 +22,29 @@ $c.GetNetworkCredential().Password
 
 ## DPAPI: how saved secrets are encrypted
 
-Most "saved password" features — Windows Credential Manager, `cmdkey`, `Export-Clixml`, scheduled-task passwords, Chrome, `.rdp` files — do not store the password in clear text. They hand it to **DPAPI** (Data Protection API), which encrypts it with a key derived from the user's own login password. That is why:
+Windows does not store saved passwords in clear text. It gives them to **DPAPI** (Data Protection API), which encrypts them with a key made from the user's own login password. Credential Manager, `cmdkey`, `Export-Clixml`, saved `.rdp` logins and Chrome all use it.
 
-- `cmdkey /list` shows the **target** and **user** of a stored credential but never the password — the blob is DPAPI-encrypted.
-- `Import-Clixml` only returns the password when run **as the same user on the same machine** — only then is the right DPAPI key available.
-- A stored `PSCredential` on disk (`pass.xml`, from `Get-Credential | Export-Clixml`) looks like XML with a long hex `<SS N="Password">` blob, not a readable string.
+| I see | What it is | Who can open it |
+| --- | --- | --- |
+| `cmdkey /list` shows a target and a user, no password | a DPAPI blob in Credential Manager | that user |
+| XML with a long hex `<SS N="Password">` | a saved `PSCredential` | the same user on the same machine |
+| files in `%APPDATA%\Microsoft\Protect\<user-SID>\` | the user's **master keys**, which unlock the blobs | that user, or anyone with their password or hash |
 
-The decryption key material (the user's DPAPI **master key**) lives under `%APPDATA%\Microsoft\Protect\<user-SID>\`, unlocked by the login password. So having the encrypted blob is not enough; you also need to run as that user, or have their password or hash to derive the master key offline. The actual extraction (mimikatz `dpapi::`, SharpDPAPI) is in the CPTS vault (links at the bottom). Here you only **recognise** a DPAPI-protected secret and note whose account can open it.
+So a blob alone is not enough. Here you only **recognise** it and write down whose account it needs. Opening it (mimikatz `dpapi::`, SharpDPAPI) is in the CPTS notes, linked at the bottom.
 
-`SessionGopher` is worth a line: it pulls saved PuTTY, WinSCP, FileZilla and RDP sessions (some DPAPI-encrypted) in one pass.
+## Collect saved sessions in one go
+
+`SessionGopher` pulls saved PuTTY, WinSCP, FileZilla and RDP sessions, and decodes the passwords it can.
+
+```powershell
+Import-Module .\SessionGopher.ps1
+Invoke-SessionGopher -Thorough          # -Thorough also searches the disk for .ppk and .rdp files; slow
+```
+
+## Common mistakes
+
+- Copying the XML file to your own machine and importing it there. It only opens as the same user on the same machine.
+- Writing down the blob but not whose it is.
 
 ---
 → attack: [[Windows-Creds-Pillaging]]  

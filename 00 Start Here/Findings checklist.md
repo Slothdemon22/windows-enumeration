@@ -1,5 +1,6 @@
 ---
 title: Findings checklist
+aliases: [checklist, privesc checklist, what next]
 area: windows
 type: reference
 source: CPTS Windows PrivEsc module; personal field notes

@@ -1,5 +1,6 @@
 ---
 title: Group Policy
+aliases: [gpo, gpresult]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

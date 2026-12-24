@@ -1,5 +1,6 @@
 ---
 title: Classes methods and enums
+aliases: [dotnet, static methods, enum]
 area: windows
 type: reference
 source: CPTS Windows PrivEsc module; personal field notes

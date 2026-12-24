@@ -1,5 +1,6 @@
 ---
 title: Situational awareness
+aliases: [systeminfo, os version, build number, ubr, path]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -37,10 +38,20 @@ Get-HotFix | Sort-Object InstalledOn -Descending   # installed updates (incomple
 
 | Field | Meaning |
 | --- | --- |
-| `CurrentBuild` | major build: 19045 = Windows 10 22H2, 22631 = Windows 11 23H2, 26100 = Windows 11 24H2 / Server 2025, 20348 = Server 2022, 17763 = Server 2019 |
+| `CurrentBuild` | major build, see the next table |
 | `UBR` | Update Build Revision: `26200.8457` means build 26200 at patch 8457. Higher = more recent patches. |
 | `ProductName` | can be wrong: Windows 11 often still says “Windows 10”. Trust the build number. |
 | `LastBootUpTime` | a box not rebooted for months probably missed updates |
+
+| Build | Windows |
+| --- | --- |
+| 14393 | Server 2016 |
+| 17763 | Server 2019 |
+| 19045 | Windows 10 22H2 |
+| 20348 | Server 2022 |
+| 22631 | Windows 11 23H2 |
+| 26100 | Windows 11 24H2, Server 2025 |
+| 26200 | Windows 11 25H2 |
 
 **Why UBR beats `Get-HotFix`:** cumulative updates often don’t show in `Get-HotFix`. Build + UBR tells you the actual patch level, which you compare against a CVE’s “fixed in” build.
 

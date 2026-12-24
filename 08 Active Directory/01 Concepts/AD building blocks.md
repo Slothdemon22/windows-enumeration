@@ -1,5 +1,6 @@
 ---
 title: AD building blocks
+aliases: [domain, forest, ou, distinguished name]
 area: windows
 type: concept
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

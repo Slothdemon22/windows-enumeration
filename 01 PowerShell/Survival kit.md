@@ -1,5 +1,6 @@
 ---
 title: Survival kit
+aliases: [powershell basics, pipeline, get-member basics, shortcuts]
 area: windows
 type: reference
 source: CPTS Windows PrivEsc module; personal field notes

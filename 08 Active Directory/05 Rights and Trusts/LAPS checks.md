@@ -1,5 +1,6 @@
 ---
 title: LAPS checks
+aliases: [laps passwords, admpwd]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

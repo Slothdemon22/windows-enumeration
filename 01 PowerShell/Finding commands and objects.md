@@ -1,5 +1,6 @@
 ---
 title: Finding commands and objects
+aliases: [get-command, get-member]
 area: windows
 type: reference
 source: CPTS Windows PrivEsc module; personal field notes
@@ -47,9 +48,13 @@ Read the output top to bottom:
 | `NoteProperty` | a property PowerShell added (common on registry and `Select-Object` output) |
 | `Definition` column | the return type, then the name and parameters, e.g. `int IndexOf(char value)` |
 
-**TypeName with `#`** (`Microsoft.Management.Infrastructure.CimInstance#ROOT/StandardCimv2/MSFT_NetAdapter`): only the part before `#` is a .NET type you can put in `[ ]`. The part after it is a CIM class. Look at that with `Get-CimClass -ClassName MSFT_NetAdapter -Namespace ROOT/StandardCimv2`.
+**A TypeName with `#` in it:** the part before `#` is a .NET type you can put in `[ ]`. The part after it is a CIM class, which you can look up:
 
-**Utility classes never appear as a TypeName.** Classes like `[System.Environment]`, `[System.IO.Path]` or `[System.Math]` only hold static tools, so no command returns one. You find them through docs, search, or the list in [[Classes methods and enums]].
+```powershell
+Get-CimClass -ClassName MSFT_NetAdapter -Namespace ROOT/StandardCimv2
+```
+
+**Some classes never show up here.** `[System.Environment]` or `[System.Math]` only hold static tools, so no command returns one. There is a list in [[Classes methods and enums]].
 
 ## Allowed values for a parameter
 

@@ -1,5 +1,6 @@
 ---
 title: AD logins - Kerberos and NTLM
+aliases: [kerberos, ntlm, tgt, tgs, spn, double hop, klist]
 area: windows
 type: concept
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

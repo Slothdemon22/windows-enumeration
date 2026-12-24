@@ -1,5 +1,6 @@
 ---
 title: DNS and shares
+aliases: [hosts file, nslookup, resolve-dnsname, smb shares, net use]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -27,11 +28,15 @@ Get-Content C:\Windows\System32\drivers\etc\hosts    # read only
 
 `TTL` = seconds the answer may be cached. The hosts file overrides DNS in both directions; it doesn’t support wildcards (`*.domain` lines do nothing). On HTB you add `10.10.x.x name.htb` to your own hosts file for the same reason.
 
-**Domain hints:** `Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.<domain>` finds domain controllers.
+**Find the domain controllers:**
+
+```powershell
+Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.<domain>
+```
 
 ## Roaming profiles and mapped network drives
 
-On a domain (a university lab, a corporate network), a user's files often live on a file server and follow them to any PC they log into — a roaming profile or redirected folder, delivered over SMB. Finding those shares tells you where the real data (and sometimes credentials) sits, and gives you another host to reach.
+In a company or a university lab, a user's files often live on a file server and follow them to every PC. Those shares are a new target, and often hold scripts, configs and sometimes passwords.
 
 ```powershell
 Get-PSDrive -PSProvider FileSystem   # drives; a 'Root' like \\fileserver\home$ is a network share, not a local disk
@@ -40,7 +45,9 @@ Get-SmbMapping                       # same, as objects
 Get-SmbShare                         # shares THIS machine serves out (look for non-default ones)
 ```
 
-`-PSProvider FileSystem` filters out the registry and `Env:` drives so you see only disks and shares. A `Root` of `\\server\share` is the pointer you want: the server name is a new target, and the share may hold profiles, scripts or configs. `Get-SmbShare` shows what the box you are on exposes to the network — a custom writable share is both a finding and a place to stage files.
+A `Root` of `\\server\share` is what you want: the server name is a new target. A custom share on this box that you can write to is a finding too.
+
+Shares across a whole domain are in [[Domain shares and SYSVOL]].
 
 ## What’s interesting
 
@@ -52,5 +59,5 @@ Get-SmbShare                         # shares THIS machine serves out (look for 
 - Forgetting that `Resolve-DnsName` reads the hosts file first.
 
 ---
-see also: [[Networks and routes]]  
+see also: [[Networks and routes]] · [[Finding the domain]]  
 back to [[00 Index]]

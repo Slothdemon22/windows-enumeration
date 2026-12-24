@@ -1,5 +1,6 @@
 ---
 title: Domain groups
+aliases: [domain admins, nested groups, get-adgroupmember]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

@@ -1,5 +1,6 @@
 ---
 title: Patches and drivers
+aliases: [hotfix, wes-ng, wsus, kernel, missing updates]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -17,13 +18,34 @@ Which updates are on the box, and so which known bugs are still open.
 ```powershell
 Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Select-Object CurrentBuild, UBR
 Get-HotFix | Sort-Object InstalledOn -Descending | Select-Object -First 10 HotFixID, Description, InstalledOn
-Get-CimInstance Win32_QuickFixEngineering | Select-Object HotFixID, InstalledOn
 wmic qfe list brief                  # old tool, removed on newer Windows
 ```
 
-Compare **build.UBR** with a CVE’s “fixed in” version. Tools like Watson, WES-NG (run on `systeminfo` output off the box) or the module’s exploit-suggester do the matching for you.
+Compare **build.UBR** with the “fixed in” version of a CVE. [[Situational awareness]] explains both numbers.
 
-`systeminfo` saved off the box and fed to **WES-NG** lists missing patches with nothing left on disk. **Sherlock** / **Watson** (PowerShell / C#) do the same check from inside the session. Confirm any hit against the CVE's own advisory before trusting it — these tools compare patch lists, so a superseded hotfix can read as "missing" when it is not.
+**Let a tool compare for you.** WES-NG works on a saved `systeminfo`, so nothing runs on the target except one built-in command.
+
+```powershell
+systeminfo > C:\Users\Public\systeminfo.txt        # on the target, then copy it to your own machine
+```
+
+```bash
+wes.py --update                 # get the latest vulnerability list
+wes.py systeminfo.txt           # list what looks missing
+```
+
+`Watson` (C#) and `Sherlock` (PowerShell) do a similar check on the box itself, but both are old and miss newer CVEs.
+
+## Updates over plain HTTP
+
+Companies often run their own update server (WSUS). If the address starts with `http://`, someone on the same network can tamper with updates, and updates install as SYSTEM.
+
+```powershell
+Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' -ErrorAction SilentlyContinue | Select-Object WUServer
+Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU' -ErrorAction SilentlyContinue | Select-Object UseWUServer
+```
+
+It counts only if `UseWUServer` is `1`. No output means the box does not use WSUS through policy.
 
 ## Drivers
 
@@ -40,6 +62,13 @@ Third-party drivers (outside `C:\Windows\System32\drivers` or from unusual vendo
 ## What’s interesting
 
 - A low UBR or a long-unpatched box: kernel and Windows-component exploits come into play.
+- `WUServer` with `http://` and `UseWUServer = 1`.
+- A driver from a hardware or tuning tool: look its name and version up on `loldrivers.io`.
+
+## Common mistakes
+
+- Trusting a tool’s hit without reading the CVE. These tools compare patch lists, so a replaced update can look “missing” when it is not.
+- Going for a kernel exploit first. It can crash the box, so check everything else before it.
 
 ---
 → attack: [[Windows-Kernel-and-OS-CVEs]]  

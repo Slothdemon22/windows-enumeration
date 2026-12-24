@@ -1,5 +1,6 @@
 ---
 title: Domain computers and sessions
+aliases: [get-adcomputer, logged on users, sessions]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

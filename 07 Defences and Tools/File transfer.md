@@ -1,5 +1,6 @@
 ---
 title: File transfer
+aliases: [download, upload, certutil, iwr, smbserver, base64]
 area: windows
 type: reference
 source: CPTS Windows PrivEsc module; personal field notes
@@ -63,6 +64,8 @@ Compare hashes on both sides. If they differ, download again.
 ```powershell
 Get-FileHash C:\Windows\Tasks\tool.exe -Algorithm MD5     # compare with md5sum on your box
 ```
+
+Clean up when you are done: `Remove-Item` every tool you copied, and write down what you left behind.
 
 ## Good places to drop files
 

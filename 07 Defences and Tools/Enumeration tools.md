@@ -1,5 +1,6 @@
 ---
 title: Enumeration tools
+aliases: [winpeas, powerup, sharpup, seatbelt, privesccheck]
 area: windows
 type: reference
 source: CPTS Windows PrivEsc module; personal field notes
@@ -10,9 +11,9 @@ tags: [windows, enumeration]
 
 These tools run many of the checks in this vault at once. Use them to catch what you missed, not instead of looking.
 
-## Common enumeration tools (module context)
+## Which tool does what?
 
-They automate the checks in this vault.
+One broad tool is enough to start. Use the small ones to answer one question.
 
 | Tool | What it does |
 | --- | --- |
@@ -23,6 +24,20 @@ They automate the checks in this vault.
 | `SharpUp` | C# port of PowerUp |
 | `Watson` / `WES-NG` | missing patches → known exploits |
 | Sysinternals `accesschk`, `Autoruns`, `procmon` | permissions, autostart locations, what a process reads |
+
+## How to run them
+
+Save the output to a file, because it is long.
+
+```powershell
+.\winPEASany_ofs.exe > C:\Users\Public\peas.txt
+powershell -ep bypass -c ". .\PrivescCheck.ps1; Invoke-PrivescCheck -Extended -Report TXT,HTML"
+powershell -ep bypass -c ". .\PowerUp.ps1; Invoke-AllChecks"
+.\Seatbelt.exe -group=all
+.\SharpUp.exe audit
+```
+
+`winPEAS` is loud and well known to antivirus. `PrivescCheck` is a script, so it can also run from memory ([[File transfer]]).
 
 Automated tools miss things and flag false positives. Confirm every finding by hand with the commands in the other notes (start from [[Findings checklist]]).
 

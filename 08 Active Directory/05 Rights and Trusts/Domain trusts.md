@@ -1,5 +1,6 @@
 ---
 title: Domain trusts
+aliases: [trusts, foreign members, child domain]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

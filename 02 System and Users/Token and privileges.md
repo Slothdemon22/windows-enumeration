@@ -1,5 +1,6 @@
 ---
 title: Token and privileges
+aliases: [whoami priv, seimpersonate, sebackup, sedebug, potato]
 area: windows
 type: concept
 source: CPTS Windows PrivEsc module; personal field notes
@@ -22,7 +23,9 @@ whoami /groups          # groups + the Mandatory Label (integrity level)
   ForEach-Object { $_.Translate([System.Security.Principal.NTAccount]) }
 ```
 
-**Am I an admin right now?**
+## Am I an admin right now?
+
+Being in the group is not enough, the shell has to be elevated too. [[UAC and integrity levels]] explains why.
 
 ```powershell
 $p = [System.Security.Principal.WindowsPrincipal][System.Security.Principal.WindowsIdentity]::GetCurrent()
@@ -33,7 +36,7 @@ $p.IsInRole([System.Security.Principal.WindowsBuiltInRole]::Administrator)   # T
 
 `State: Disabled` does **not** mean you lack the privilege. You hold it; a program just has to switch it on. A privilege that is missing from the list is the one you don’t have.
 
-| Privilege | Why it matters | Typical abuse (module topic) |
+| Privilege | Why it matters | What it leads to |
 | --- | --- | --- |
 | `SeImpersonatePrivilege` | act as a client that connects to you | Potato family, PrintSpoofer → SYSTEM. Common on service accounts (IIS, SQL). |
 | `SeAssignPrimaryTokenPrivilege` | start processes with another token | same family as above |
@@ -42,12 +45,24 @@ $p.IsInRole([System.Security.Principal.WindowsBuiltInRole]::Administrator)   # T
 | `SeTakeOwnershipPrivilege` | become owner of any object | take a file, then grant yourself access |
 | `SeDebugPrivilege` | open any process | dump LSASS memory, inject into SYSTEM processes |
 | `SeLoadDriverPrivilege` | load kernel drivers | load a vulnerable driver |
+| `SeTcbPrivilege`, `SeCreateTokenPrivilege` | act as part of Windows / build a token | as good as SYSTEM, and very rare |
 | `SeManageVolumePrivilege` | volume-level access | write to protected locations |
 | `SeShutdownPrivilege`, `SeChangeNotifyPrivilege`, `SeIncreaseWorkingSetPrivilege` | normal for everyone | ignore |
 
+## What a finding looks like
+
+```
+Privilege Name                Description                               State
+============================= ========================================= ========
+SeImpersonatePrivilege        Impersonate a client after authentication Enabled    <- finding
+SeChangeNotifyPrivilege       Bypass traverse checking                  Enabled    <- everyone has this
+SeShutdownPrivilege           Shut down the system                      Disabled   <- normal
+```
+
 ## What’s interesting
 
-- Any privilege in the abuse table above, even if `Disabled`.
+- Any privilege in the table that isn’t marked normal, even if it says `Disabled`.
+- A shell as a service account (`iis apppool\...`, `nt service\mssql...`): these usually hold `SeImpersonatePrivilege`.
 
 ## Common mistakes
 

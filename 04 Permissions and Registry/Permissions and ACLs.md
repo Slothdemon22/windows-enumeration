@@ -1,5 +1,6 @@
 ---
 title: Permissions and ACLs
+aliases: [icacls, get-acl, dacl, ace]
 area: windows
 type: concept
 source: CPTS Windows PrivEsc module; personal field notes
@@ -15,7 +16,7 @@ Most Windows privesc comes down to one question: **can a low-privilege user writ
 - **ACL** (access control list): the list of rules on a file, folder, registry key or service.
 - **ACE** (access control entry): one rule: *who* (a user or group SID), *Allow or Deny*, *which rights*, *how it’s inherited*.
 - **Owner:** can always change the ACL, whatever it says.
-- **Deny beats Allow** when both apply. Explicit rules are checked before inherited ones.
+- **Deny beats Allow** at the same level. But rules set directly on the object are checked before inherited ones, so a direct Allow beats an inherited Deny.
 - Your effective rights = the rules for your user **plus** every group in your token (Users, Authenticated Users, Everyone, Interactive...).
 
 The `Mode` column of `Get-ChildItem` (`-a----`) shows **attributes** (archive, hidden, read-only), not permissions. Ignore it for privesc.
@@ -46,6 +47,14 @@ Output like `BUILTIN\Users:(I)(OI)(CI)(M)`:
 | `(NP)` | No propagate: only one level down |
 
 **Danger codes for a low-privilege group:** `F`, `M`, `W`, `(WD)`, `(AD)`, `(WDAC)`, `(WO)` for `Everyone`, `BUILTIN\Users`, `Authenticated Users`, `INTERACTIVE` or your own user.
+
+## What a finding looks like
+
+```
+C:\Tools\backup.exe  BUILTIN\Users:(I)(M)              <- finding: every user can replace it
+                     BUILTIN\Administrators:(I)(F)     <- normal
+                     NT AUTHORITY\SYSTEM:(I)(F)        <- normal
+```
 
 ## `Get-Acl` (objects you can filter)
 

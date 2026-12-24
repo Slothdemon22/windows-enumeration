@@ -1,5 +1,6 @@
 ---
 title: Mapping with BloodHound
+aliases: [sharphound, attack paths]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

@@ -1,5 +1,6 @@
 ---
 title: PowerShell limits and logging
+aliases: [execution policy, constrained language, clm, amsi, transcription]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -37,7 +38,9 @@ Set-ExecutionPolicy Bypass -Scope Process          # only this window, no admin 
 Get-Content script.ps1 | Invoke-Expression          # run as text
 ```
 
-Constrained Language Mode is the stronger restriction (usually enforced by AppLocker or WDAC).
+Constrained Language Mode is the stronger restriction (usually enforced by AppLocker or WDAC). If you are in it, use built-in commands and `.exe` tools.
+
+**AMSI** is a third limit: it hands every script to the antivirus just before it runs, even one loaded from memory. An error like `This script contains malicious content` is AMSI, not the execution policy.
 
 ## Logging (what records your actions)
 
@@ -50,7 +53,13 @@ Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\ModuleLog
 Get-Service Sysmon*, MsSense -ErrorAction SilentlyContinue   # Sysmon, Defender for Endpoint
 ```
 
-A transcription `OutputDirectory` folder may contain other users’ full PowerShell sessions, including typed passwords.
+| Log | Records |
+| --- | --- |
+| Script block | the full code that ran, even if it was encoded |
+| Module | each command and its parameters |
+| Transcription | a text file of the whole session, input and output |
+
+A value of `1` means it is on; no output means it is not set by policy. A transcription `OutputDirectory` folder may contain other users’ full PowerShell sessions, including typed passwords.
 
 ## What’s interesting
 

@@ -21,11 +21,12 @@ How to add to this vault without making a mess. This is the **Windows concept + 
 
 ## Shape of a note
 
-1. Frontmatter: `title`, `area: windows`, `type` (concept, enumeration or reference), `source`, `updated`, `tags`.
+1. Frontmatter: `title`, `aliases` (words you would search for), `area: windows`, `type` (concept, enumeration or reference), `source`, `updated`, `tags`.
 2. `#` title, then a short paragraph on why it matters.
 3. `##` sections: one or two lines saying what the thing is, then the commands with their comments.
-4. `## What’s interesting` (red flags to write down) and `## Common mistakes`.
-5. Links at the bottom: the attack notes, related notes, and [[00 Index]].
+4. `## What a finding looks like` (a short made-up example) where output is hard to read.
+5. `## What’s interesting` (red flags to write down) and `## Common mistakes`.
+6. Links at the bottom: the attack notes, related notes, and [[00 Index]].
 
 ## Folders
 

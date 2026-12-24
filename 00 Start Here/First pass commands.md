@@ -1,5 +1,6 @@
 ---
 title: First pass commands
+aliases: [quick enum, cheatsheet, start]
 area: windows
 type: reference
 source: CPTS Windows PrivEsc module; personal field notes
@@ -8,10 +9,11 @@ tags: [windows, enumeration]
 ---
 # First pass commands
 
-One block to paste as soon as you have a shell. It covers the quickest checks in about 10 minutes, and it is read only: it changes nothing.
+One block to paste as soon as you have a PowerShell window (in cmd, type `powershell` first). It covers the quickest checks in about 10 minutes, and it is read only: it changes nothing.
 
 ```powershell
 whoami /all
+$env:USERDNSDOMAIN                                    # not empty = domain box, see AD Index
 Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Select-Object ProductName, CurrentBuild, UBR
 Get-LocalGroupMember Administrators
 cmdkey /list

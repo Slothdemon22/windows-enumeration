@@ -1,5 +1,6 @@
 ---
 title: AD Index
+aliases: [active directory, ad enum, ad checklist]
 area: windows
 type: reference
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

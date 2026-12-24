@@ -1,5 +1,6 @@
 ---
 title: Weak Kerberos accounts
+aliases: [kerberoastable, asrep, delegation, preauth]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

@@ -1,5 +1,6 @@
 ---
 title: Credential hunting
+aliases: [passwords, cmdkey, powershell history, unattend, saved credentials]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -32,7 +33,7 @@ Get-ChildItem "$env:APPDATA\Microsoft\Credentials", "$env:LOCALAPPDATA\Microsoft
 vaultcmd /list                  # Windows Vault
 ```
 
-If `cmdkey /list` shows an admin account: `runas /savecred /user:<DOMAIN\admin> cmd.exe` runs as that user without a password.
+If `cmdkey /list` shows an admin account: you can run programs as that user without knowing the password. See [[Using a found password]].
 
 ## Unattended install and deployment files
 
@@ -46,6 +47,16 @@ $paths | Where-Object { Test-Path $_ }
 
 Passwords there are plain text or Base64: `[Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('<value>'))`. Unattend files often append the text `Password` to the value before encoding; strip it.
 
+## Files next to the user
+
+Quick looks that take a few seconds.
+
+```powershell
+Get-Clipboard                                          # what the current user copied last
+Get-ChildItem C:\Users -Recurse -Force -Include *.rdp,*.kdbx,*.ppk,id_rsa*,*.ovpn -ErrorAction SilentlyContinue | Select-Object FullName
+Get-ChildItem C:\Users\*\Desktop, C:\Users\*\Documents -Force -ErrorAction SilentlyContinue
+```
+
 ## What’s interesting
 
 - Any plain-text password, connection string or key.
@@ -53,7 +64,7 @@ Passwords there are plain text or Base64: `[Text.Encoding]::Unicode.GetString([C
 
 ## Common mistakes
 
-- Skipping the PowerShell history file.
+- Skipping the PowerShell history file, or reading only your own. Try every user’s.
 - Forgetting to decode Base64 values in unattend and FileZilla files.
 
 ---

@@ -1,5 +1,6 @@
 ---
 title: Finding the domain
+aliases: [nltest, domain controller, dc, get-addomain]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

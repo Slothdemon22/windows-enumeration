@@ -1,5 +1,6 @@
 ---
 title: Registry basics
+aliases: [reg query, hklm, hkcu, get-itemproperty]
 area: windows
 type: concept
 source: CPTS Windows PrivEsc module; personal field notes

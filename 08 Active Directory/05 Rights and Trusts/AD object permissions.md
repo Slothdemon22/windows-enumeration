@@ -1,5 +1,6 @@
 ---
 title: AD object permissions
+aliases: [ad acl, genericall, writedacl, dcsync rights]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

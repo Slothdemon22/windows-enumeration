@@ -12,6 +12,8 @@ How to **find** a way to higher privileges on a Windows box. The attacks are in 
 
 **On a new box:** paste [First pass commands](00%20Start%20Here/First%20pass%20commands.md), look up what you see in the [Findings checklist](00%20Start%20Here/Findings%20checklist.md), then go through folders 02 to 07 in order. If the box is in a domain, continue with 08.
 
+**Looking for something?** In Obsidian press `Ctrl+O` and type a word like `potato`, `unquoted`, `icacls` or `pivot`. Every note has extra search names.
+
 ## 00 Start Here: open these first
 
 The commands to paste on a new box, and the table that tells you what a result means.

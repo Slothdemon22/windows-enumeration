@@ -1,5 +1,6 @@
 ---
 title: Certificate services
+aliases: [adcs, certify, ca, templates]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes
@@ -26,7 +27,8 @@ Get-ADObject -SearchBase $base -LDAPFilter '(objectClass=pKIEnrollmentService)' 
 A template sets who may request a certificate and what it can be used for.
 
 ```powershell
-.\Certify.exe find /vulnerable                             # GhostPack: templates with known bad settings
+.\Certify.exe enum-templates --filter-enabled --filter-vulnerable     # GhostPack Certify 2.x
+.\Certify.exe find /vulnerable                                         # the same in older 1.x builds
 ```
 
 ## What’s interesting

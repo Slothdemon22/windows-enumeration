@@ -1,5 +1,6 @@
 ---
 title: Domain users
+aliases: [get-aduser, net user domain, description password]
 area: windows
 type: enumeration
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

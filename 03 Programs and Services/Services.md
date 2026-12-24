@@ -1,5 +1,6 @@
 ---
 title: Services
+aliases: [sc qc, unquoted service path, binpath, win32_service]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -10,7 +11,7 @@ tags: [windows, enumeration, services]
 
 Anything that runs as SYSTEM or another admin, but loads a file or setting **you can change**, is a privesc. This note finds what runs and as whom; [[Finding writable files]] checks whether you can change it.
 
-## Services
+## List the services
 
 Background programs Windows starts for you, often as SYSTEM. You want the account, the binary path and the start mode.
 
@@ -28,7 +29,9 @@ Get-CimInstance Win32_Service |
 | `StartMode` | `Auto` starts at boot; `Manual` needs a start; `Disabled` won’t run |
 | `State` | `Running` / `Stopped` |
 
-**Third-party services only** (skip Windows’ own):
+## Third-party services only
+
+This skips Windows’ own services. What is left is where most findings are.
 
 ```powershell
 Get-CimInstance Win32_Service |
@@ -36,7 +39,9 @@ Get-CimInstance Win32_Service |
   Select-Object Name, StartName, StartMode, PathName
 ```
 
-**Unquoted service paths:** a path with spaces and no quotes makes Windows try each prefix as a program.
+## Unquoted service paths
+
+A path with spaces and no quotes makes Windows try each prefix as a program.
 
 ```powershell
 Get-CimInstance Win32_Service |
@@ -46,15 +51,36 @@ Get-CimInstance Win32_Service |
 
 For `C:\Program Files\My App\svc.exe`, Windows tries `C:\Program.exe`, then `C:\Program Files\My.exe`, then the real file. If you can write to one of those folders, your file runs as the service account.
 
-**Service permissions (can I reconfigure or restart it?):**
+## Can I reconfigure or restart it?
+
+A service has its own permissions, separate from its file. If you may change its config, you decide what it runs.
 
 ```powershell
 sc.exe qc <service>                 # config: binary path, start type, account
 sc.exe sdshow <service>             # security descriptor in SDDL
 Get-Acl HKLM:\SYSTEM\CurrentControlSet\Services\<service> | Format-List   # can I edit its registry key?
+accesschk.exe /accepteula -nobanner -ucv <service>     # Sysinternals: the same rights in words
+accesschk.exe /accepteula -nobanner -uwcv Users *      # every service that normal users can change
+SharpUp.exe audit                   # GhostPack: checks all services at once
 ```
 
-In SDDL, look for an `(A;;...;;;AU)`, `;;;BU` (Users) or `;;;WD` (Everyone) entry containing `RP` (start), `WP` (stop) or `DC` (change config). Tools like `accesschk.exe -uwcqv <service>` (Sysinternals) make this readable: each account is listed with its service rights — `SERVICE_CHANGE_CONFIG` (edit the binary path), `SERVICE_START` / `SERVICE_STOP` (restart it) and `SERVICE_ALL_ACCESS` are the dangerous ones for a low-privilege group. `SharpUp.exe audit` (GhostPack) scans every service for these at once and flags the writable ones. Use `sc.exe`, not `sc`: in PowerShell `sc` is an alias for `Set-Content`.
+`sdshow` prints one `(A;;rights;;;who)` block per account. Look for `AU` (Authenticated Users), `BU` (Users) or `WD` (Everyone) with one of these:
+
+| In SDDL | In accesschk | Means |
+| --- | --- | --- |
+| `DC` | `SERVICE_CHANGE_CONFIG` | can change the program it runs |
+| `RP` / `WP` | `SERVICE_START` / `SERVICE_STOP` | can start / stop it |
+| `WD` / `WO` inside the rights | `WRITE_DAC` / `WRITE_OWNER` | can give themselves the rest |
+| all of them | `SERVICE_ALL_ACCESS` | everything |
+
+## What a finding looks like
+
+```
+Name       StartName    StartMode  PathName
+BackupSvc  LocalSystem  Auto       C:\Program Files\Backup Tool\backup.exe
+```
+
+It runs as SYSTEM, starts at boot, and the path has spaces and no quotes. Next step: can I write to the folder?
 
 ## What’s interesting
 
@@ -65,7 +91,8 @@ In SDDL, look for an `(A;;...;;;AU)`, `;;;BU` (Users) or `;;;WD` (Everyone) entr
 
 ## Common mistakes
 
-- Using `sc` instead of `sc.exe`.
+- Using `sc` instead of `sc.exe`. In PowerShell `sc` is an alias for `Set-Content`.
+- Stopping at an unquoted path. It is only a finding if you can write to one of the earlier folders.
 - Finding a writable service binary but no way to restart the service: check `StartMode` (Auto = a reboot works) and your rights to start or stop it.
 
 ---

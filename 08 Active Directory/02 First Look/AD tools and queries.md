@@ -1,5 +1,6 @@
 ---
 title: AD tools and queries
+aliases: [powerview, adsisearcher, ldap filter, rsat, runas netonly]
 area: windows
 type: reference
 source: CPTS AD Enumeration & Attacks module; personal CPTS notes

@@ -1,5 +1,6 @@
 ---
 title: Installed software
+aliases: [uninstall keys, program files, version]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -31,15 +32,17 @@ Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
 
 Useful values: `DisplayName`, `DisplayVersion`, `Publisher`, `InstallDate` (text, `yyyyMMdd`), `InstallLocation`, `UninstallString`, `SystemComponent = 1` (hidden from Add/Remove Programs).
 
-**Installed in a date range:**
+**Installed in a certain month:** put `Where-Object InstallDate -like '202612*' |` before the `Select-Object` line. `InstallDate` is text, so a wildcard works.
+
+## Exact version of one program
+
+The Uninstall entry can be missing or out of date. The file itself doesn’t lie.
 
 ```powershell
-Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
-                 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
-                 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue |
-  Where-Object InstallDate -like '202612*' |       # December 2026; InstallDate is text
-  Select-Object DisplayName, DisplayVersion, InstallDate
+(Get-Item 'C:\Program Files\<Vendor>\app.exe').VersionInfo | Select-Object ProductName, ProductVersion, FileVersion
 ```
+
+Search the name and version together with “privilege escalation” or “CVE”.
 
 ## Other places software hides
 

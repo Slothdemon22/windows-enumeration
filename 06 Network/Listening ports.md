@@ -1,5 +1,6 @@
 ---
 title: Listening ports
+aliases: [netstat, localhost ports, port scan]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -24,13 +25,29 @@ netstat -ano                                                                  # 
 netstat -anob                                                                 # -b adds program name (elevated)
 ```
 
-**Read `LocalAddress` as “which door”:**
+## Who can reach the port?
+
+Read `LocalAddress` as “which door”.
 
 | LocalAddress | Who can connect |
 | --- | --- |
 | `0.0.0.0` / `::` | every interface: other hosts too (if the firewall allows) |
 | a specific IP like `192.168.1.8` | only via that address |
 | `127.0.0.1` / `::1` | **only this machine**: not visible from outside |
+
+**What a finding looks like:**
+
+```
+LocalAddress  LocalPort  OwningProcess  Process
+0.0.0.0       445        4              System     <- normal, everyone sees it
+127.0.0.1     8080       3120           java       <- finding: a web app only this box can open
+```
+
+Open it from the box with `curl.exe http://127.0.0.1:<port>`.
+
+## Common ports
+
+What usually sits behind a number.
 
 | Port | Service |
 | --- | --- |
@@ -43,7 +60,9 @@ netstat -anob                                                                 # 
 
 **Connection states:** `Listen` (waiting), `Established` (live conversation), `Bound` (port reserved, nothing yet), `TimeWait` (closed, cooling down: ignore).
 
-**Who’s talking to whom:**
+## Who is talking to whom?
+
+Live connections show which servers this box uses, and which program does it.
 
 ```powershell
 Get-NetTCPConnection -State Established | Where-Object RemoteAddress -notin '127.0.0.1','::1' |

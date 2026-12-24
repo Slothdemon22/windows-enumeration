@@ -1,5 +1,6 @@
 ---
 title: Getting help - cmd vs PowerShell
+aliases: [get-help, which shell, cmd vs powershell]
 area: windows
 type: reference
 source: CPTS Windows PrivEsc module; personal field notes
@@ -8,7 +9,11 @@ tags: [windows, powershell]
 ---
 # Getting help - cmd vs PowerShell
 
-Two shells, two ways to ask. First, know which one you are in.
+Two shells, two ways to ask. First find out which one you are in, then ask it the right way.
+
+## Which shell am I in?
+
+The prompt tells you: `PS C:\>` is PowerShell, a bare `C:\>` is cmd. If the prompt is missing, type one of these.
 
 ```powershell
 $PSVersionTable          # exists in PowerShell; errors in cmd
@@ -16,7 +21,9 @@ $host.Name               # 'ConsoleHost' = PowerShell
 echo %CD%                # prints the literal text in PowerShell, a path in cmd
 ```
 
-A prompt of `PS C:\>` is PowerShell; a bare `C:\>` is cmd.
+## How do I ask for help?
+
+Old `.exe` tools explain themselves with `/?` and print text. Cmdlets use `Get-Help` and hand you an **object**.
 
 | You want | cmd (old `.exe` tools) | PowerShell (cmdlets) |
 | --- | --- | --- |
@@ -25,7 +32,11 @@ A prompt of `PS C:\>` is PowerShell; a bare `C:\>` is cmd.
 | What options does it take? | read the `/?` output | `Get-Command <cmd> -Syntax` |
 | What is in the output? | — (it is just text) | `<cmd> \| Get-Member` |
 
-The rule: an `.exe` (cmd-style) tool documents itself with `/?` and only ever prints text. A PowerShell cmdlet documents itself with `Get-Help` and hands you an **object** you inspect with `Get-Member`. `whoami /?` works in both shells because `whoami.exe` is an `.exe`; `Get-Help` only works in PowerShell. If `/?` is "not recognized", you are looking at a cmdlet — switch to `Get-Help`. If `Get-Help` is unknown, you are in cmd.
+## Common mistakes
+
+- Typing `/?` after a cmdlet. If you see "not recognized", use `Get-Help`.
+- Typing `Get-Help` in cmd. If it is unknown, you are in cmd: type `powershell` to switch.
+- Thinking `.exe` tools only work in cmd. `whoami /?` works in both shells.
 
 ---
 see also: [[Survival kit]] · [[Finding commands and objects]]  

@@ -1,5 +1,6 @@
 ---
 title: Searching files for passwords
+aliases: [findstr, web.config, kdbx, sam, hivenightmare, wifi password, ads]
 area: windows
 type: enumeration
 source: CPTS Windows PrivEsc module; personal field notes
@@ -10,7 +11,7 @@ tags: [windows, enumeration, credentials]
 
 When the quick places are empty, search the disk. Look by file name, by content, and in the folders where people keep things.
 
-## Search files for passwords
+## Search by name, then by content
 
 First by file name, then by what is inside. Start with folders people actually use.
 
@@ -50,6 +51,25 @@ Saved Wi-Fi passwords. People reuse them for accounts.
 ```powershell
 netsh wlan show profiles
 netsh wlan show profile name="<SSID>" key=clear       # Wi-Fi password (Key Content)
+```
+
+## Can I read the SAM file?
+
+`SAM` holds the local password hashes, and normal users should not be able to read it. In 2021 a Windows 10 bug (CVE-2021-36934, “HiveNightmare”) let them.
+
+```powershell
+icacls C:\Windows\System32\config\SAM          # BUILTIN\Users:(I)(RX) = finding; "Access is denied" = normal
+```
+
+Windows locks the file while it runs, so the attack also needs an old shadow copy of the disk.
+
+## Hidden data inside a file
+
+NTFS lets a file carry extra hidden parts, called alternate data streams. Mostly seen in labs and CTFs.
+
+```powershell
+Get-ChildItem <folder> -Recurse -File -ErrorAction SilentlyContinue | Get-Item -Stream * | Where-Object Stream -notin ':$DATA','Zone.Identifier' | Select-Object FileName, Stream, Length
+Get-Content <file> -Stream <stream>          # read it
 ```
 
 ## What’s interesting
