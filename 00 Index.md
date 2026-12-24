@@ -8,9 +8,9 @@ tags: [windows, enumeration]
 ---
 # Windows enumeration
 
-How to **find** a way to higher privileges on a Windows box. The attacks are in the CPTS vault, linked at the bottom of each note.
+How to **find** a way to higher privileges on a Windows box. The attacks are in the CPTS notes, linked at the bottom of each note.
 
-**On a new box:** paste [First pass commands](00%20Start%20Here/First%20pass%20commands.md), look up what you see in the [Findings checklist](00%20Start%20Here/Findings%20checklist.md), then go through folders 02 to 07 in order.
+**On a new box:** paste [First pass commands](00%20Start%20Here/First%20pass%20commands.md), look up what you see in the [Findings checklist](00%20Start%20Here/Findings%20checklist.md), then go through folders 02 to 07 in order. If the box is in a domain, continue with 08.
 
 ## 00 Start Here: open these first
 
@@ -101,3 +101,15 @@ Antivirus, blocking and logging, next to file transfer, because you check the fi
 | [PowerShell limits and logging](07%20Defences%20and%20Tools/PowerShell%20limits%20and%20logging.md) | What PowerShell will let me do, and what it writes down. |
 | [File transfer](07%20Defences%20and%20Tools/File%20transfer.md) | Get tools onto the box and results off it. |
 | [Enumeration tools](07%20Defences%20and%20Tools/Enumeration%20tools.md) | winPEAS, PowerUp and friends: what each one is for. |
+
+## 08 Active Directory: what is in the domain?
+
+Everything about the domain and not just this box. It has its own page, [AD Index](08%20Active%20Directory/AD%20Index.md), which lists every note and what each finding means.
+
+| Subfolder | What it is for |
+| --- | --- |
+| 01 Concepts | Domains, forests, Kerberos and NTLM in plain words. |
+| 02 First Look | Find the domain and its controllers, choose a tool, map it with BloodHound. |
+| 03 Users and Groups | Users, nested groups, password policy, weak Kerberos settings. |
+| 04 Computers and Shares | Machines, logged-on admins, where I can log in, shares and SYSVOL. |
+| 05 Rights and Trusts | Object permissions, Group Policy, LAPS, certificates, other domains. |

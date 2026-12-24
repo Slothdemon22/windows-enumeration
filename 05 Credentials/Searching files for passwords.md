@@ -61,6 +61,6 @@ netsh wlan show profile name="<SSID>" key=clear       # Wi-Fi password (Key Cont
 - Searching all of `C:\` including `Windows` and `WinSxS`: thousands of false hits and a slow search.
 
 ---
-→ attack: [[CPTS/30-Access/Creds-Hunting-Windows|Creds-Hunting-Windows]] · [[CPTS/30-Access/Dump-SAM-LSA|Dump-SAM-LSA]]  
+→ attack: [[Creds-Hunting-Windows]] · [[Dump-SAM-LSA]]  
 see also: [[Credential hunting]] · [[DPAPI and encrypted credentials]]  
 back to [[00 Index]]

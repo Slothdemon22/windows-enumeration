@@ -32,6 +32,6 @@ The decryption key material (the user's DPAPI **master key**) lives under `%APPD
 `SessionGopher` is worth a line: it pulls saved PuTTY, WinSCP, FileZilla and RDP sessions (some DPAPI-encrypted) in one pass.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-Creds-Pillaging|Windows-Creds-Pillaging]]  
+→ attack: [[Windows-Creds-Pillaging]]  
 see also: [[Credential hunting]]  
 back to [[00 Index]]

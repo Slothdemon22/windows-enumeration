@@ -54,6 +54,6 @@ $p.IsInRole([System.Security.Principal.WindowsBuiltInRole]::Administrator)   # T
 - Reading `Disabled` as “I don’t have it”.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-SeImpersonate-Potatoes|Windows-SeImpersonate-Potatoes]] · [[CPTS/40-PrivEsc/Windows-SeDebug-SeTakeOwnership|Windows-SeDebug-SeTakeOwnership]] · [[CPTS/40-PrivEsc/Windows-Backup-Operators|Windows-Backup-Operators]] · [[CPTS/40-PrivEsc/Windows-Print-Operators-SeLoadDriver|Windows-Print-Operators-SeLoadDriver]]  
+→ attack: [[Windows-SeImpersonate-Potatoes]] · [[Windows-SeDebug-SeTakeOwnership]] · [[Windows-Backup-Operators]] · [[Windows-Print-Operators-SeLoadDriver]]  
 see also: [[Users and groups]] · [[UAC and integrity levels]]  
 back to [[00 Index]]

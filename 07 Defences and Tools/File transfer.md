@@ -81,6 +81,6 @@ Folders a normal user can write to.
 - Using `curl` in Windows PowerShell 5.1 and getting `Invoke-WebRequest` (it’s an alias). Use `curl.exe`.
 
 ---
-→ attack: [[CPTS/30-Access/Transfer-Windows-Download|Transfer-Windows-Download]] · [[CPTS/30-Access/Transfer-Windows-Upload|Transfer-Windows-Upload]] · [[CPTS/30-Access/Transfer-Servers|Transfer-Servers]]  
+→ attack: [[Transfer-Windows-Download]] · [[Transfer-Windows-Upload]] · [[Transfer-Servers]]  
 see also: [[Antivirus and AppLocker]] · [[Enumeration tools]]  
 back to [[00 Index]]

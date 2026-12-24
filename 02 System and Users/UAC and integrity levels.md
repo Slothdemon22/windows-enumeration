@@ -54,6 +54,6 @@ A UAC bypass only moves you from Medium to High on an account that is **already*
 - Thinking “I’m in Administrators” means you’re already admin. Check the integrity level.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-UAC-Bypass|Windows-UAC-Bypass]]  
+→ attack: [[Windows-UAC-Bypass]]  
 see also: [[Token and privileges]]  
 back to [[00 Index]]

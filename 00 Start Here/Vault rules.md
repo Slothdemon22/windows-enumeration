@@ -31,14 +31,16 @@ How to add to this vault without making a mess. This is the **Windows concept + 
 
 - Folders are numbered in the order you use them on a box. Each one answers one question, written on [[00 Index]].
 - Put a note in the folder whose question it answers. No loose notes at the top level: only `00 Index` and the README live there.
+- `08 Active Directory` is the only folder with subfolders. Its notes are listed on [[AD Index]], not on [[00 Index]].
 - After adding, moving or renaming a note, update its line on [[00 Index]].
 
 ## Names and links
 
 - Names are the topic, spaces allowed, no section numbers. Only folders and `00 Index` are numbered.
-- Link other topics like this: `[[Permissions and ACLs]]`. [[00 Index]] links to every note.
-- `00 Index` and the notes in `00 Start Here` use `[name](path)` links, because those also work on GitHub.
-- Attack links use the CPTS vault's path: `[[CPTS/40-PrivEsc/Windows-UAC-Bypass]]`. They open only when the `CPTS` and `Windows` folders sit side by side in one folder that Obsidian opens as the vault. Opened alone, this vault shows them as unresolved links; don't click them there, because Obsidian would create an empty note.
+- Link other topics like this: `[[Permissions and ACLs]]`. [[00 Index]] links to every note outside the AD folder.
+- `00 Index` and the notes in `00 Start Here` and [[AD Index]] use `[name](path)` links, because those also work on GitHub.
+- Attack links use the bare CPTS note name: `[[Windows-UAC-Bypass]]`. They open when this folder sits inside the CPTS vault. In the separate copy they have no target; don’t click them there, because Obsidian would create an empty note.
+- For that to work, no note here may have the same name as a CPTS note.
 
 ## Never put in here
 

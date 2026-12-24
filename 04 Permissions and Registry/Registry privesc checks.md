@@ -81,6 +81,6 @@ Keys that tell you which protections are on.
 - Saved sessions or passwords for PuTTY, VNC, WinSCP and similar tools.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-Misc-Techniques|Windows-Misc-Techniques]] · [[CPTS/40-PrivEsc/Windows-Weak-Service-Permissions|Windows-Weak-Service-Permissions]]  
+→ attack: [[Windows-Misc-Techniques]] · [[Windows-Weak-Service-Permissions]]  
 see also: [[Registry basics]] · [[Services]] · [[Credential hunting]]  
 back to [[00 Index]]

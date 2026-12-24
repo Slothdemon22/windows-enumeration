@@ -37,6 +37,6 @@ In the `accesschk` output, each account line (`RW Everyone`, `RW BUILTIN\Users`)
 - Using `Get-Acl` on a pipe: it fails with `Cannot find path`. Use `accesschk.exe`.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-SeImpersonate-Potatoes|Windows-SeImpersonate-Potatoes]]  
+→ attack: [[Windows-SeImpersonate-Potatoes]]  
 see also: [[Token and privileges]] · [[Services]]  
 back to [[00 Index]]

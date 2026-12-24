@@ -75,6 +75,6 @@ Test-NetConnection <ip> -TraceRoute
 - Filtering `-ne` against a list instead of `-notin`.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-Vulnerable-Software|Windows-Vulnerable-Software]] · [[CPTS/60-Pivoting/Windows-Port-Forwarding|Windows-Port-Forwarding]]  
+→ attack: [[Windows-Vulnerable-Software]] · [[Windows-Port-Forwarding]]  
 see also: [[Firewall]] · [[Processes]]  
 back to [[00 Index]]

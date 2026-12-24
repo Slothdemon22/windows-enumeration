@@ -35,6 +35,6 @@ PID `4` is `System` (the kernel). `svchost.exe` hosts many services; use `taskli
 - Running `Get-Process -IncludeUserName` without elevation and assuming the empty column means no owner.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-Interacting-With-Users|Windows-Interacting-With-Users]]  
+→ attack: [[Windows-Interacting-With-Users]]  
 see also: [[Services]] · [[Token and privileges]]  
 back to [[00 Index]]

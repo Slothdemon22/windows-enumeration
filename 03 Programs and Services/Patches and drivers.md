@@ -42,6 +42,6 @@ Third-party drivers (outside `C:\Windows\System32\drivers` or from unusual vendo
 - A low UBR or a long-unpatched box: kernel and Windows-component exploits come into play.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-Kernel-and-OS-CVEs|Windows-Kernel-and-OS-CVEs]]  
+→ attack: [[Windows-Kernel-and-OS-CVEs]]  
 see also: [[Situational awareness]] · [[Installed software]]  
 back to [[00 Index]]

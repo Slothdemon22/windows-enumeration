@@ -55,6 +55,7 @@ You saw something odd. Find it here: what it means, how to confirm it, and the n
 | If you see | It means | Confirm with | Note |
 | --- | --- | --- | --- |
 | Service listening on `127.0.0.1` only | local attack surface (web panel, database) | `Get-NetTCPConnection -State Listen` + process name | [Listening ports](../06%20Network/Listening%20ports.md) |
+| `PartOfDomain = True` | the box is in a domain, so there is much more to read | `$env:USERDNSDOMAIN` | [AD Index](../08%20Active%20Directory/AD%20Index.md) |
 | Second network or route to another subnet | pivot | `Get-NetIPConfiguration`, `Get-NetRoute` | [Networks and routes](../06%20Network/Networks%20and%20routes.md) |
 | WinRM 5985 / RDP 3389 open + found credentials | log in as that user | listening ports, `Test-NetConnection` | [Listening ports](../06%20Network/Listening%20ports.md), [Using a found password](../05%20Credentials/Using%20a%20found%20password.md) |
 | Defender off or writable exclusion folder | tools can run | `Get-MpComputerStatus` | [Antivirus and AppLocker](../07%20Defences%20and%20Tools/Antivirus%20and%20AppLocker.md) |

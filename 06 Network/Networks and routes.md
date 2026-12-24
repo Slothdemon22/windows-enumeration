@@ -91,6 +91,6 @@ These are hosts this machine talked to recently: other targets on the LAN. `Perm
 - More than one real network: pivot. Note routes to other subnets.
 
 ---
-→ attack: [[CPTS/60-Pivoting/_Checklist-Pivoting|_Checklist-Pivoting]]  
+→ attack: [[_Checklist-Pivoting]]  
 see also: [[DNS and shares]] · [[Listening ports]]  
 back to [[00 Index]]

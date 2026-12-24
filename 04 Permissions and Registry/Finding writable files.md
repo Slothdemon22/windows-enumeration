@@ -63,6 +63,6 @@ $t = Join-Path '<folder>' 'wtest.tmp'; try { New-Item $t -ItemType File -ErrorAc
 - Checking the file but not its folder: a writable folder lets you delete and replace a file you can’t edit.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-Weak-Service-Permissions|Windows-Weak-Service-Permissions]]  
+→ attack: [[Windows-Weak-Service-Permissions]]  
 see also: [[Permissions and ACLs]] · [[Services]] · [[Tasks and autostart]]  
 back to [[00 Index]]

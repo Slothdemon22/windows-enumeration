@@ -71,6 +71,6 @@ Get-LocalUser | Select-Object Name, SID
 - Comparing names instead of SIDs on non-English systems (“Administratoren”).
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-Backup-Operators|Windows-Backup-Operators]] · [[CPTS/40-PrivEsc/Windows-DnsAdmins|Windows-DnsAdmins]] · [[CPTS/40-PrivEsc/Windows-Server-Operators-EventLog-HyperV|Windows-Server-Operators-EventLog-HyperV]] · [[CPTS/40-PrivEsc/Windows-Print-Operators-SeLoadDriver|Windows-Print-Operators-SeLoadDriver]]  
+→ attack: [[Windows-Backup-Operators]] · [[Windows-DnsAdmins]] · [[Windows-Server-Operators-EventLog-HyperV]] · [[Windows-Print-Operators-SeLoadDriver]]  
 see also: [[Token and privileges]] · [[Credential hunting]]  
 back to [[00 Index]]

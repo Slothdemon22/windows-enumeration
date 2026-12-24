@@ -69,6 +69,6 @@ Folders without an Uninstall entry (copied tools, portable apps, custom scripts)
 - Using `Win32_Product` to list software: it’s slow and can trigger repair of every MSI package. Use the registry instead.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-Vulnerable-Software|Windows-Vulnerable-Software]]  
+→ attack: [[Windows-Vulnerable-Software]]  
 see also: [[Services]] · [[Patches and drivers]]  
 back to [[00 Index]]

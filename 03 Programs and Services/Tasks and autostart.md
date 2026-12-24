@@ -46,6 +46,6 @@ Get-CimInstance Win32_StartupCommand | Select-Object Name, Command, Location, Us
 - A HKLM Run entry pointing into a user-writable folder: it runs for every user who logs on, including admins.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-Misc-Techniques|Windows-Misc-Techniques]] · [[CPTS/40-PrivEsc/Windows-Weak-Service-Permissions|Windows-Weak-Service-Permissions]]  
+→ attack: [[Windows-Misc-Techniques]] · [[Windows-Weak-Service-Permissions]]  
 see also: [[Services]] · [[Finding writable files]] · [[Registry privesc checks]]  
 back to [[00 Index]]

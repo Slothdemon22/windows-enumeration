@@ -69,6 +69,6 @@ In SDDL, look for an `(A;;...;;;AU)`, `;;;BU` (Users) or `;;;WD` (Everyone) entr
 - Finding a writable service binary but no way to restart the service: check `StartMode` (Auto = a reboot works) and your rights to start or stop it.
 
 ---
-→ attack: [[CPTS/40-PrivEsc/Windows-Weak-Service-Permissions|Windows-Weak-Service-Permissions]]  
+→ attack: [[Windows-Weak-Service-Permissions]]  
 see also: [[Finding writable files]] · [[Registry privesc checks]] · [[Tasks and autostart]]  
 back to [[00 Index]]

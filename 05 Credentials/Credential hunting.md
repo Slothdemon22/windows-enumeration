@@ -57,6 +57,6 @@ Passwords there are plain text or Base64: `[Text.Encoding]::Unicode.GetString([C
 - Forgetting to decode Base64 values in unattend and FileZilla files.
 
 ---
-→ attack: [[CPTS/30-Access/Creds-Hunting-Windows|Creds-Hunting-Windows]] · [[CPTS/40-PrivEsc/Windows-Creds-Pillaging|Windows-Creds-Pillaging]]  
+→ attack: [[Creds-Hunting-Windows]] · [[Windows-Creds-Pillaging]]  
 see also: [[Searching files for passwords]] · [[Registry privesc checks]] · [[Using a found password]]  
 back to [[00 Index]]
